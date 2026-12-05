@@ -49,7 +49,7 @@ task create:apps
 ## Launch
 
 ``` sh
-task quasar:exec
+task exec
 ```
 
 ## Author

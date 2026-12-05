@@ -53,6 +53,12 @@ tasks:
       echo "🛠️  {{.PROJECT_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
       echo "Environnement: {{.ENVIRONMENT}}"
 
+  hooks:install:
+    desc: "Configure git to use .githooks"
+    silent: true
+    cmds:
+    - git config core.hooksPath .githooks
+
   help:
     desc: "Affiche l'aide détaillée"
     aliases: [ h ]
@@ -60,7 +66,7 @@ tasks:
     cmds:
     - task: default
 
-  quasar:getpull-image:
+  getpull-image:
     desc: "Télécharge les images Docker définies dans le docker-compose.yml"
     silent: true
     cmds:
@@ -68,7 +74,7 @@ tasks:
       vars:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
 
-  quasar:deploy:
+  deploy:
     desc: "Déploie les stacks Docker définies dans les fichiers docker-compose"
     silent: true
     cmds:
@@ -77,7 +83,7 @@ tasks:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  quasar:waiting:
+  waiting:
     desc: "Attend que les services soient opérationnels"
     silent: true
     cmds:
@@ -86,7 +92,7 @@ tasks:
         CONTAINERS: "www"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  quasar:ls:
+  ls:
     desc: "Liste les stacks et services Docker"
     silent: true
     cmds:
@@ -104,7 +110,7 @@ tasks:
       echo "🌐 URLs d'accès :"
       echo "   Local (lampy): https://quasar.traefik.me"
       echo "   Production: https://quasar.hackariens.fr"
-      echo "💡 Lancez 'task quasar:exec' pour déployer"
+      echo "💡 Lancez 'task exec' pour déployer"
 
   update:config:
     desc: "Met à jour la configuration de l'application Quasar pour le développement"
@@ -146,20 +152,27 @@ tasks:
         ls -la apps/ || echo "Dossier apps inexistant"
       fi
 
-  quasar:exec:
+  exec:
     desc: "Exécute une commande dans un conteneur en cours d'exécution"
     silent: true
     cmds:
-    - task: quasar:getpull-image
-    - task: quasar:deploy
-    - task: quasar:waiting
-    - task: quasar:ls
+    - task: getpull-image
+    - task: deploy
+    - task: waiting
+    - task: ls
 
-  quasar:bash:
-    desc: "Ouvre un shell bash dans le conteneur www"
+  shell:
+    desc: "Ouvre un shell shell dans le conteneur www"
     silent: true
     cmds:
     - task: docker:stack:shell
       vars:
-        STACK_NAME: "quasar"
+        STACK_NAME: "{{.PROJECT_NAME}}"
         SERVICE_NAME: "www"
+
+  remove:
+    desc: "Remove stack {{.PROJECT_NAME}}"
+    cmds:
+    - task: docker:stack:remove
+      vars:
+        STACK_NAME: "{{.PROJECT_NAME}}"

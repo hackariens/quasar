@@ -4,7 +4,7 @@ A Quasar Project
 
 ## Install the dependencies
 
-```bash
+```shell
 yarn
 # or
 npm install
@@ -12,13 +12,13 @@ npm install
 
 ### Start the app in development mode (hot-code reloading, error reporting, etc.)
 
-```bash
+```shell
 quasar dev
 ```
 
 ### Lint the files
 
-```bash
+```shell
 yarn lint
 # or
 npm run lint
@@ -26,7 +26,7 @@ npm run lint
 
 ### Format the files
 
-```bash
+```shell
 yarn format
 # or
 npm run format
@@ -34,7 +34,7 @@ npm run format
 
 ### Build the app for production
 
-```bash
+```shell
 quasar build
 ```
 

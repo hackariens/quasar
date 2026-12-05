@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Templates pour la création d'un nouveau projet quasar",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "release": "release-it"
   },
   "repository": {
